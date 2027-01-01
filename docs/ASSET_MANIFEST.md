@@ -38,8 +38,9 @@ Intentionally empty. Interface icons come from `@heroicons/react` (MIT, Tailwind
 ## Fonts
 
 Loaded at build time through `next/font/google` and self-hosted by Next.js. No font files are committed.
-- Figtree: SIL OFL 1.1, © The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
-- Bricolage Grotesque: SIL OFL 1.1, © The Bricolage Grotesque Project Authors
+- Geist (interface text): SIL OFL 1.1, © 2024 The Geist Project Authors (https://github.com/vercel/geist-font). Licence verified 2027-01-01 at https://github.com/google/fonts/blob/main/ofl/geist/OFL.txt
+- Space Grotesk (display headings): SIL OFL 1.1, © 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk). Licence verified 2027-01-01 at https://github.com/google/fonts/blob/main/ofl/spacegrotesk/OFL.txt
+- Bricolage Grotesque: no longer loaded at runtime; it is only outlined inside the wordmark SVGs (see Logos). SIL OFL 1.1, © The Bricolage Grotesque Project Authors
 
 ## Stock photography: not collected (blocked)
 

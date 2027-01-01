@@ -1,35 +1,131 @@
 @import "tailwindcss";
 
 /*
- * CampusFlow — PROVISIONAL theme tokens.
+ * CampusFlow theme tokens: black and white.
  *
- * These values come from the infrastructure research (see docs/DESIGN_GUIDELINES.md)
- * and the logo palette. They are intentionally minimal. Prompt 02 (design system)
- * finalises the full token set; do not scatter raw hex values through components —
- * extend these tokens instead.
+ * A strict monochrome palette: ink-black on white paper in light mode, white on
+ * black in dark mode. Status (overdue, priority, done) is carried by icons,
+ * labels and weight rather than hue, and courses by their code plus a grey dot.
+ *
+ * Contrast (WCAG 2.2), light / dark:
+ *   foreground on background/surface/surface-muted   18.2 / 19.8 / 16.6  ·  19.0 / 17.7 / 15.8
+ *   muted-foreground                                  7.2 /  7.8 /  6.6  ·   7.9 /  7.3 /  6.5
+ *   primary-foreground on primary                    19.8               ·  19.0
+ *   border-strong (controls, ≥3:1)                    4.4 /  4.7 /  4.0  ·   5.7 /  5.3 /  4.8
+ *   focus (≥3:1)                                     18.2 / 19.8 / 16.6  ·  19.0 / 17.7 / 15.8
+ *   course greys on surface (≥3:1)                   4.4 – 21.0         ·   4.2 – 18.4
+ * --cf-border is for decorative dividers only, never to identify a control.
  */
 :root {
-  --cf-ink: #172340; /* brand ink (logo tile, primary text) */
-  --cf-highlight: #f7c548; /* highlighter accent (logo check) — decorative, not for text */
-  --cf-background: #f6f7fb;
+  color-scheme: light;
+  --cf-ink: #0a0a0a; /* modal backdrop */
+  --cf-highlight: #0a0a0a; /* decorative marks: now line, today dot, focus icon */
+  --cf-background: #f5f5f5;
   --cf-surface: #ffffff;
-  --cf-surface-muted: #eef1f7;
-  --cf-border: #d5dae6;
-  --cf-foreground: #172340;
-  --cf-muted-foreground: #5b6478;
-  --cf-focus: #2f5bea;
+  --cf-surface-muted: #ebebeb;
+  --cf-border: #d4d4d4;
+  --cf-border-strong: #737373;
+  --cf-foreground: #0a0a0a;
+  --cf-muted-foreground: #525252;
+  --cf-primary: #0a0a0a;
+  --cf-primary-hover: #262626;
+  --cf-primary-foreground: #ffffff;
+  --cf-focus: #0a0a0a;
+  /* Status keeps its meaning through icons, labels and weight, not hue. */
+  --cf-danger: #0a0a0a;
+  --cf-danger-soft: #ebebeb;
+  --cf-warning: #0a0a0a;
+  --cf-success: #0a0a0a;
+
+  /* Course greys (≥3:1 on surface). Dots, edges and tints only; the course code is always shown too. */
+  --cf-course-1: #000000;
+  --cf-course-2: #1f1f1f;
+  --cf-course-3: #333333;
+  --cf-course-4: #474747;
+  --cf-course-5: #525252;
+  --cf-course-6: #5e5e5e;
+  --cf-course-7: #6b6b6b;
+  --cf-course-8: #787878;
+  --cf-course-tint-amount: 8%;
+
+  /* Shape */
+  --cf-radius-sm: 6px;
+  --cf-radius-md: 8px;
+  --cf-radius-lg: 12px;
+  --cf-radius-xl: 16px;
+  --cf-shadow-overlay: 0 12px 32px -8px rgb(0 0 0 / 0.2),
+    0 2px 6px rgb(0 0 0 / 0.08);
 }
 
+/* Dark theme: follows the device unless the user picked Light or Dark in Settings. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --cf-background: #0e1526;
-    --cf-surface: #151e33;
-    --cf-surface-muted: #1c2740;
-    --cf-border: #2a3754;
-    --cf-foreground: #eef1f7;
-    --cf-muted-foreground: #a3adc2;
-    --cf-focus: #8aa6ff;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --cf-ink: #000000;
+    --cf-highlight: #fafafa;
+    --cf-background: #0a0a0a;
+    --cf-surface: #141414;
+    --cf-surface-muted: #1f1f1f;
+    --cf-border: #2e2e2e;
+    --cf-border-strong: #8a8a8a;
+    --cf-foreground: #fafafa;
+    --cf-muted-foreground: #a3a3a3;
+    --cf-primary: #fafafa;
+    --cf-primary-hover: #e5e5e5;
+    --cf-primary-foreground: #0a0a0a;
+    --cf-focus: #fafafa;
+    --cf-danger: #fafafa;
+    --cf-danger-soft: #1f1f1f;
+    --cf-warning: #fafafa;
+    --cf-success: #fafafa;
+
+    --cf-course-1: #ffffff;
+    --cf-course-2: #e6e6e6;
+    --cf-course-3: #cccccc;
+    --cf-course-4: #b8b8b8;
+    --cf-course-5: #a6a6a6;
+    --cf-course-6: #949494;
+    --cf-course-7: #858585;
+    --cf-course-8: #787878;
+    --cf-course-tint-amount: 14%;
+
+    --cf-shadow-overlay: 0 12px 32px -8px rgb(0 0 0 / 0.7),
+      0 2px 6px rgb(0 0 0 / 0.5);
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --cf-ink: #000000;
+  --cf-highlight: #fafafa;
+  --cf-background: #0a0a0a;
+  --cf-surface: #141414;
+  --cf-surface-muted: #1f1f1f;
+  --cf-border: #2e2e2e;
+  --cf-border-strong: #8a8a8a;
+  --cf-foreground: #fafafa;
+  --cf-muted-foreground: #a3a3a3;
+  --cf-primary: #fafafa;
+  --cf-primary-hover: #e5e5e5;
+  --cf-primary-foreground: #0a0a0a;
+  --cf-focus: #fafafa;
+  --cf-danger: #fafafa;
+  --cf-danger-soft: #1f1f1f;
+  --cf-warning: #fafafa;
+  --cf-success: #fafafa;
+
+  --cf-course-1: #ffffff;
+  --cf-course-2: #e6e6e6;
+  --cf-course-3: #cccccc;
+  --cf-course-4: #b8b8b8;
+  --cf-course-5: #a6a6a6;
+  --cf-course-6: #949494;
+  --cf-course-7: #858585;
+  --cf-course-8: #787878;
+  --cf-course-tint-amount: 14%;
+
+  --cf-shadow-overlay: 0 12px 32px -8px rgb(0 0 0 / 0.7),
+    0 2px 6px rgb(0 0 0 / 0.5);
 }
 
 @theme inline {
@@ -39,16 +135,71 @@
   --color-surface: var(--cf-surface);
   --color-surface-muted: var(--cf-surface-muted);
   --color-border: var(--cf-border);
+  --color-border-strong: var(--cf-border-strong);
   --color-foreground: var(--cf-foreground);
   --color-muted-foreground: var(--cf-muted-foreground);
+  --color-primary: var(--cf-primary);
+  --color-primary-hover: var(--cf-primary-hover);
+  --color-primary-foreground: var(--cf-primary-foreground);
   --color-focus: var(--cf-focus);
-  --font-sans: var(--font-figtree);
-  --font-display: var(--font-bricolage);
+  --color-danger: var(--cf-danger);
+  --color-danger-soft: var(--cf-danger-soft);
+  --color-warning: var(--cf-warning);
+  --color-success: var(--cf-success);
+
+  --radius-sm: var(--cf-radius-sm);
+  --radius-md: var(--cf-radius-md);
+  --radius-lg: var(--cf-radius-lg);
+  --radius-xl: var(--cf-radius-xl);
+  --shadow-overlay: var(--cf-shadow-overlay);
+
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-space-grotesk);
 }
 
 body {
   background: var(--cf-background);
   color: var(--cf-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cf-focus);
+  outline-offset: 2px;
+}
+
+/* Course colours: set data-course="1".."8" on an element, then use the utilities. */
+[data-course="1"] { --course: var(--cf-course-1); }
+[data-course="2"] { --course: var(--cf-course-2); }
+[data-course="3"] { --course: var(--cf-course-3); }
+[data-course="4"] { --course: var(--cf-course-4); }
+[data-course="5"] { --course: var(--cf-course-5); }
+[data-course="6"] { --course: var(--cf-course-6); }
+[data-course="7"] { --course: var(--cf-course-7); }
+[data-course="8"] { --course: var(--cf-course-8); }
+
+@utility course-dot {
+  background-color: var(--course, var(--cf-border-strong));
+}
+
+@utility course-border {
+  border-left-color: var(--course, var(--cf-border-strong));
+}
+
+@utility course-tint {
+  background-color: color-mix(
+    in srgb,
+    var(--course, var(--cf-border-strong)) var(--cf-course-tint-amount),
+    var(--cf-surface)
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
